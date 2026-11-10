@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hospital Management System with Smart Queue Management - Built with C, WebAssembly, and JavaScript">
+    <title>MedQueue Pro — Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner-box">
+            <div class="medical-pulse-spinner">
+                <span class="cross-icon">⚕</span>
+            </div>
+            <h2 class="spinner-title">MedQueue Pro</h2>
+            <p class="spinner-text">Initializing WebAssembly Module...</p>
+            <div class="spinner-progress">
+                <div class="spinner-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Top Navigation Bar -->
+    <header class="mobile-navbar">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle navigation menu">
+            <span class="toggle-icon">☰</span>
+        </button>
+        <div class="mobile-brand">
+            <span class="brand-icon">⚕</span>
+            <span class="brand-title">MedQueue Pro</span>
+        </div>
+        <div class="mobile-badge">WASM</div>
+    </header>
+
+    <!-- Sidebar Backdrop for Mobile Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-container">
+                    <div class="brand-logo-badge">
+                        <span class="logo-symbol">⚕</span>
+                    </div>
+                    <div class="brand-text-block">
+                        <span class="brand-main-title">MedQueue Pro</span>
+                        <span class="brand-sub-title">Smart Hospital System</span>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" id="nav-home" class="nav-link active">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-label">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#patient" id="nav-patient" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-label">Patient Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#book" id="nav-book" class="nav-link">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-label">Book Appointment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#queue" id="nav-queue" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Queue Status</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#doctor" id="nav-doctor" class="nav-link">
+                        <span class="nav-icon">🩺</span>
+                        <span class="nav-label">Doctor Dashboard</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="engine-badge">
+                    <span class="engine-pulse-dot"></span>
+                    <div class="engine-info">
+                        <span class="engine-name">C / WebAssembly</span>
+                        <span class="engine-status">Engine Online</span>
+                    </div>
+                </div>
+                <p class="sidebar-copy">&copy; 2026 MedQueue Pro</p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- VIEW 1: HOME -->
+            <section id="view-home" class="view active">
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <span class="hero-chip">⚡ WebAssembly Core Engine</span>
+                        <h1 class="hero-title">Welcome to MedQueue Pro</h1>
+                        <p class="hero-subtitle">Smart Hospital Queue Management System</p>
+                        <p class="hero-desc">
+                            High-efficiency outpatient queue orchestration powered by native C algorithms compiled directly into WebAssembly.
+                            Delivering deterministic FIFO queue processing, instant patient token assignment, and live triage synchronization with zero operational latency.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Home Quick Stats -->
+                <div class="section-header">
+                    <h2 class="section-title">Today's Queue Overview</h2>
+                    <span class="section-tag">Live Metrics</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-info">
+                            <span class="stat-label">Total Patients</span>
+                            <span id="home-total" class="stat-number">0</span>
+                            <span class="stat-subtext">Registered today</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-blue">
+                            <span class="stat-icon">👥</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-amber">
+                        <div class="stat-info">
+                            <span class="stat-label">Waiting Patients</span>
+                            <span id="home-waiting" class="stat-number">0</span>
+                            <span class="stat-subtext">Awaiting consultation</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-amber">
+                            <span class="stat-icon">⏳</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-green">
+                        <div class="stat-info">
+                            <span class="stat-label">Completed</span>
+                            <span id="home-completed" class="stat-number">0</span>
+                            <span class="stat-subtext">Consultations concluded</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-green">
+                            <span class="stat-icon">✅</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Highlights -->
+                <div class="section-header">
+                    <h2 class="section-title">Architectural Features</h2>
+                    <span class="section-tag">High Performance</span>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-badge">⚡</div>
+                        <h3 class="feature-heading">Smart Queue</h3>
+                        <p class="feature-body">
+                            Low-level FIFO queue structure implemented in optimized C. Guarantees deterministic O(1) enqueue and dequeue operations with zero heap fragmentation.
+                        </p>
+                        <div class="feature-footer-tag">Linked List in C</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-badge">📍</div>
+                        <h3 class="feature-heading">Real-time Tracking</h3>
+                        <p class="feature-body">
+                            Continuous queue position calculation and patient wait tracking ensure transparent and predictable outpatient operations across all specialty clinics.
+                        </p>
+                        <div class="feature-footer-tag">Live Order Sync</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-badge">⚙️</div>
+                        <h3 class="feature-heading">Powered by WebAssembly</h3>
+                        <p class="feature-body">
+                            C logic compiled directly to WASM binary bytecode executes inside the browser V8 virtual machine at near-native CPU speeds with full memory safety.
+                        </p>
+                        <div class="feature-footer-tag">WASM Binary Runtime</div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Cards -->
+                <div class="quick-actions-row">
+                    <div class="action-card action-primary">
+                        <div class="action-card-body">
+                            <span class="action-emoji">👤</span>
+                            <div>
+                                <h3 class="action-card-title">Patient Portal</h3>
+                                <p class="action-card-desc">Register walk-in outpatient cases and generate instant queue tokens.</p>
+                            </div>
+                        </div>
+                        <a href="#patient" class="btn btn-primary">Go to Patient Dashboard &rarr;</a>
+                    </div>
+
+                    <div class="action-card action-secondary">
+                        <div class="action-card-body">
+                            <span class="action-emoji">🩺</span>
+                            <div>
+                                <h3 class="action-card-title">Doctor Console</h3>
+                                <p class="action-card-desc">Manage consultations, call the next patient, and update triage status.</p>
+                            </div>
+                        </div>
+                        <a href="#doctor" class="btn btn-outline">Open Doctor Console &rarr;</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: PATIENT DASHBOARD -->
+            <section id="view-patient" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Patient Dashboard</h1>
+                        <p class="view-subtitle">Walk-in patient registration and automated token allocation</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Registration Form Column -->
+                    <div class="card form-card">
+                        <div class="card-header">
+                            <div class="card-header-icon">📝</div>
+                            <div>
+                                <h2 class="card-title">Patient Registration</h2>
+                                <p class="card-subtitle">Fill in the patient's information to issue a queue token</p>
+                            </div>
+                        </div>
+
+                        <form id="patient-form" class="app-form" autocomplete="off">
+                            <div class="form-group">
+                                <label for="patient-name">Patient Full Name <span class="required">*</span></label>
+                                <input type="text" id="patient-name" placeholder="e.g. John Doe" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="patient-age">Age <span class="required">*</span></label>
+                                    <input type="number" id="patient-age" placeholder="e.g. 35" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patient-phone">Phone Number <span class="required">*</span></label>
+                                    <input type="text" id="patient-phone" placeholder="e.g. +1 555-0192" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="patient-dept">Clinical Department <span class="required">*</span></label>
+                                <select id="patient-dept" required>
+                                    <option value="" disabled selected>Choose clinical department</option>
+                                    <option value="General Medicine">General Medicine</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Orthopedics">Orthopedics</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Dermatology">Dermatology</option>
+                                    <option value="ENT">ENT</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span class="btn-icon">🎫</span> Register &amp; Get Token
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Token Display Column -->
+                    <div class="token-column">
+                        <!-- Token Display Card (initially hidden) -->
+                        <div id="token-display" class="token-display-card hidden">
+                            <div class="token-card-header">
+                                <span class="token-badge">OFFICIAL TOKEN PASS</span>
+                                <span class="token-time">Generated via WASM</span>
+                            </div>
+
+                            <div class="token-number-wrap">
+                                <span class="token-tagline">TOKEN NUMBER</span>
+                                <div id="token-number" class="token-number-hero">#000</div>
+                            </div>
+
+                            <div class="token-status-row">
+                                <span class="status-label">Current Status:</span>
+                                <span id="patient-status-text" class="status-badge badge-waiting">Waiting</span>
+                            </div>
+
+                            <div class="token-meta-grid">
+                                <div class="meta-item">
+                                    <span class="meta-label">Queue Position</span>
+                                    <span id="queue-position" class="meta-value">0</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Patients Ahead</span>
+                                    <span id="patients-ahead" class="meta-value">0</span>
+                                </div>
+                            </div>
+
+                            <div class="token-card-footer">
+                                <span class="token-footer-icon">ℹ️</span>
+                                <p class="token-notice">Please proceed to the waiting area and monitor the Live Queue Board. You will be alerted when your token is called.</p>
+                            </div>
+                        </div>
+
+                        <!-- Info Card shown alongside -->
+                        <div class="card info-card">
+                            <div class="card-header">
+                                <div class="card-header-icon">💡</div>
+                                <div>
+                                    <h3 class="card-title">Queue Instructions</h3>
+                                    <p class="card-subtitle">Information for visiting patients</p>
+                                </div>
+                            </div>
+                            <ul class="guideline-list">
+                                <li>
+                                    <span class="guideline-num">1</span>
+                                    <div><strong>Instant Token:</strong> Submitting the form queues the record into the C WebAssembly engine and allocates a sequential token.</div>
+                                </li>
+                                <li>
+                                    <span class="guideline-num">2</span>
+                                    <div><strong>Live Order:</strong> Patients are attended strictly in First-In-First-Out (FIFO) sequence per clinical department.</div>
+                                </li>
+                                <li>
+                                    <span class="guideline-num">3</span>
+                                    <div><strong>Audio Alert:</strong> The queue status screen rings an announcement when your token is called by the consulting physician.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: BOOK APPOINTMENT -->
+            <section id="view-book" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Book Appointment</h1>
+                        <p class="view-subtitle">Schedule outpatient consultations with department medical specialists</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Booking Form -->
+                    <div class="card form-card">
+                        <div class="card-header">
+                            <div class="card-header-icon">📋</div>
+                            <div>
+                                <h2 class="card-title">Appointment Booking Form</h2>
+                                <p class="card-subtitle">Reserve a prioritized consultation slot in the hospital queue</p>
+                            </div>
+                        </div>
+
+                        <form id="book-form" class="app-form" autocomplete="off">
+                            <div class="form-group">
+                                <label for="book-name">Patient Full Name <span class="required">*</span></label>
+                                <input type="text" id="book-name" placeholder="e.g. Sarah Connor" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="book-age">Age <span class="required">*</span></label>
+                                    <input type="number" id="book-age" placeholder="e.g. 29" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="book-phone">Phone Number <span class="required">*</span></label>
+                                    <input type="text" id="book-phone" placeholder="e.g. +1 555-0348" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="book-dept">Specialty Department <span class="required">*</span></label>
+                                <select id="book-dept" required>
+                                    <option value="" disabled selected>Select Medical Department</option>
+                                    <option value="General Medicine">General Medicine</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Orthopedics">Orthopedics</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Dermatology">Dermatology</option>
+                                    <option value="ENT">ENT</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span class="btn-icon">📅</span> Confirm Appointment &amp; Get Token
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Token Display Column for Booking -->
+                    <div class="token-column">
+                        <!-- Book Token Display Card (initially hidden) -->
+                        <div id="book-token-display" class="token-display-card hidden">
+                            <div class="token-card-header">
+                                <span class="token-badge">BOOKING CONFIRMED</span>
+                                <span class="token-time">WASM Verified</span>
+                            </div>
+
+                            <div class="token-number-wrap">
+                                <span class="token-tagline">YOUR APPOINTMENT TOKEN</span>
+                                <div id="book-token-number" class="token-number-hero">#000</div>
+                            </div>
+
+                            <div class="booking-confirmation-notice">
+                                <span class="check-icon">✓</span>
+                                <p>Appointment confirmed! Your slot has been enqueued into the hospital management system.</p>
+                            </div>
+
+                            <div class="token-card-footer">
+                                <span class="token-footer-icon">🏥</span>
+                                <p class="token-notice">Please arrive at the clinic reception 10 minutes prior to your allocated consultation window.</p>
+                            </div>
+                        </div>
+
+                        <!-- Department Schedules Info -->
+                        <div class="card info-card">
+                            <div class="card-header">
+                                <div class="card-header-icon">🏥</div>
+                                <div>
+                                    <h3 class="card-title">Department Consultation Rooms</h3>
+                                    <p class="card-subtitle">Consultant schedule and wing locations</p>
+                                </div>
+                            </div>
+                            <div class="dept-list">
+                                <div class="dept-row">
+                                    <div class="dept-title-group">
+                                        <span class="dept-icon">🩺</span>
+                                        <strong>General Medicine</strong>
+                                    </div>
+                                    <span class="dept-room-badge">Rooms 101 – 104</span>
+                                </div>
+                                <div class="dept-row">
+                                    <div class="dept-title-group">
+                                        <span class="dept-icon">👶</span>
+                                        <strong>Pediatrics</strong>
+                                    </div>
+                                    <span class="dept-room-badge">Rooms 105 – 107</span>
+                                </div>
+                                <div class="dept-row">
+                                    <div class="dept-title-group">
+                                        <span class="dept-icon">🦴</span>
+                                        <strong>Orthopedics</strong>
+                                    </div>
+                                    <span class="dept-room-badge">Rooms 108 – 110</span>
+                                </div>
+                                <div class="dept-row">
+                                    <div class="dept-title-group">
+                                        <span class="dept-icon">❤️</span>
+                                        <strong>Cardiology</strong>
+                                    </div>
+                                    <span class="dept-room-badge">Rooms 201 – 203</span>
+                                </div>
+                                <div class="dept-row">
+                                    <div class="dept-title-group">
+                                        <span class="dept-icon">🧴</span>
+                                        <strong>Dermatology</strong>
+                                    </div>
+                                    <span class="dept-room-badge">Rooms 204 – 205</span>
+                                </div>
+                                <div class="dept-row">
+                                    <div class="dept-title-group">
+                                        <span class="dept-icon">👂</span>
+                                        <strong>ENT Specialist</strong>
+                                    </div>
+                                    <span class="dept-room-badge">Rooms 206 – 208</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: QUEUE TRACKING -->
+            <section id="view-queue" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Live Queue Status</h1>
+                        <p class="view-subtitle">Real-time public display for outpatient consultations</p>
+                    </div>
+                    <div class="header-status-badge">
+                        <span class="pulse-green"></span>
+                        <span>Live Broadcast</span>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-responsive">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="th-pos">Position</th>
+                                    <th scope="col" class="th-token">Token #</th>
+                                    <th scope="col" class="th-name">Patient Name</th>
+                                    <th scope="col" class="th-dept">Department</th>
+                                    <th scope="col" class="th-status">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queue-table-body">
+                                <!-- Populated dynamically via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty Queue Indicator -->
+                    <div id="queue-empty-msg" class="empty-message">
+                        <div class="empty-icon-wrap">
+                            <span class="empty-emoji">📭</span>
+                        </div>
+                        <h3 class="empty-title">No Patients in Queue</h3>
+                        <p class="empty-desc">The queue is currently empty. Patients registered through the Patient Dashboard will immediately appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: DOCTOR DASHBOARD -->
+            <section id="view-doctor" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Doctor Dashboard</h1>
+                        <p class="view-subtitle">Physician consultation desk &amp; live patient triage console</p>
+                    </div>
+                    <div class="doctor-badge">
+                        <span class="doctor-badge-icon">👨‍⚕️</span>
+                        <span>Doctor On Duty: Dr. Alex Mercer</span>
+                    </div>
+                </div>
+
+                <!-- Doctor Dashboard 4 Stat Cards -->
+                <div class="doctor-stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-info">
+                            <span class="stat-label">Total Patients</span>
+                            <span id="doc-total" class="stat-number">0</span>
+                            <span class="stat-subtext">Overall roster</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-blue">
+                            <span class="stat-icon">👥</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-amber">
+                        <div class="stat-info">
+                            <span class="stat-label">Waiting in Queue</span>
+                            <span id="doc-waiting" class="stat-number">0</span>
+                            <span class="stat-subtext">Pending consultation</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-amber">
+                            <span class="stat-icon">⏳</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-teal">
+                        <div class="stat-info">
+                            <span class="stat-label">Currently Serving</span>
+                            <span id="doc-current" class="stat-number stat-serving">None</span>
+                            <span class="stat-subtext">In consultation room</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-teal">
+                            <span class="stat-icon">🩺</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-green">
+                        <div class="stat-info">
+                            <span class="stat-label">Completed</span>
+                            <span id="doc-completed" class="stat-number">0</span>
+                            <span class="stat-subtext">Discharged today</span>
+                        </div>
+                        <div class="stat-icon-wrapper icon-green">
+                            <span class="stat-icon">✅</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Patient Details Section -->
+                <div id="current-patient-info" class="card current-patient-card">
+                    <div class="current-patient-header">
+                        <div class="serving-indicator">
+                            <span class="live-pulse-dot"></span>
+                            <span class="serving-title">ACTIVE CONSULTATION ROOM</span>
+                        </div>
+                        <span class="room-pill">Consultation Room #102</span>
+                    </div>
+
+                    <div class="current-patient-content">
+                        <div class="serving-avatar">🩺</div>
+                        <div class="serving-details">
+                            <h3 class="serving-patient-name">No patient being served</h3>
+                            <p class="serving-patient-hint">Click &ldquo;Call Next Patient&rdquo; below to advance the queue and call the next waiting patient into the consultation chamber.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor Action Buttons Toolbar -->
+                <div class="doctor-actions-toolbar">
+                    <button id="btn-call-next" class="btn btn-primary btn-action">
+                        <span class="btn-icon">📢</span> Call Next Patient
+                    </button>
+                    <button id="btn-complete" class="btn btn-success btn-action">
+                        <span class="btn-icon">✔️</span> Mark as Completed
+                    </button>
+                    <button id="btn-reset" class="btn btn-danger btn-action">
+                        <span class="btn-icon">🔄</span> Reset Queue
+                    </button>
+                </div>
+
+                <!-- Doctor Queue Table -->
+                <div class="card table-card">
+                    <div class="card-header">
+                        <div class="card-header-icon">📑</div>
+                        <div>
+                            <h2 class="card-title">Upcoming Queue</h2>
+                            <p class="card-subtitle">List of scheduled patients waiting in line</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Token #</th>
+                                    <th scope="col">Patient Name</th>
+                                    <th scope="col">Department</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doc-queue-table-body">
+                                <!-- Populated dynamically via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Doctor Queue Empty Message -->
+                    <div id="doc-empty-msg" class="empty-message">
+                        <div class="empty-icon-wrap">
+                            <span class="empty-emoji">📋</span>
+                        </div>
+                        <h3 class="empty-title">Doctor's Queue is Empty</h3>
+                        <p class="empty-desc">There are no waiting patients currently in the roster.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script>
+        var Module = {
+            onRuntimeInitialized: function() {
+                window.wasmReady = true;
+                if (window.onWasmReady) window.onWasmReady();
+            }
+        };
+    </script>
+    <script src="wasm/hospital.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/wasm.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
